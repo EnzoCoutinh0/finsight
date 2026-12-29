@@ -1,6 +1,4 @@
-/* ==========================================================================
-   Gráficos (Chart.js) — rosca de categorias, barras mensais e fluxo acumulado
-   ========================================================================== */
+/* Gráficos (Chart.js) — rosca de categorias, barras mensais e fluxo acumulado */
 const Charts = (() => {
   const BRL = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
   const COMPACT = new Intl.NumberFormat('pt-BR', { notation: 'compact', maximumFractionDigits: 1 });

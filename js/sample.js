@@ -1,6 +1,4 @@
-/* ==========================================================================
-   Gerador de extrato de exemplo (determinístico) — 3 meses, formato BR
-   ========================================================================== */
+/* Gerador de extrato de exemplo (determinístico) — 3 meses, formato BR */
 const Sample = (() => {
   function mulberry32(a) {
     return () => {

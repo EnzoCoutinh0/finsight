@@ -1,8 +1,6 @@
-/* ==========================================================================
-   Relatório em PDF (jsPDF + AutoTable)
+/* Relatório em PDF (jsPDF + AutoTable)
    Cabeçalho, KPIs, potencial de economia, gráficos, categorias,
-   insights e lista completa de transações.
-   ========================================================================== */
+   insights e lista completa de transações. */
 const Report = (() => {
   const NAVY = [8, 17, 31], NAVY2 = [14, 27, 46], GREEN = [16, 185, 129], GOLD = [201, 150, 40];
   const RED = [225, 29, 72], TEXT = [30, 41, 59], MUTED = [100, 116, 139], LINE = [226, 232, 240];
@@ -33,7 +31,7 @@ const Report = (() => {
       y += 20;
     };
 
-    // ---------- Cabeçalho ----------
+    // Cabeçalho
     doc.setFillColor(...NAVY); doc.rect(0, 0, W, 112, 'F');
     doc.setFillColor(...GREEN); doc.rect(0, 112, W * 0.62, 4, 'F');
     doc.setFillColor(...GOLD); doc.rect(W * 0.62, 112, W * 0.38, 4, 'F');
@@ -52,7 +50,7 @@ const Report = (() => {
     font(9, 'bold', sc); doc.text(`Saúde: ${sl}`, W - M - 34, 100, { align: 'center' });
     y = 140;
 
-    // ---------- KPIs ----------
+    // KPIs
     const kpis = [
       ['Receitas', money(a.income), GREEN],
       ['Despesas', money(a.expense), RED],
@@ -70,14 +68,14 @@ const Report = (() => {
     });
     y += 74;
 
-    // ---------- Potencial de economia ----------
+    // Potencial de economia
     doc.setFillColor(253, 246, 227); doc.setDrawColor(240, 214, 150); doc.roundedRect(M, y, CW, 44, 8, 8, 'FD');
     font(8.5, 'bold', GOLD); doc.text('POTENCIAL DE ECONOMIA', M + 14, y + 17);
     font(15, 'bold', [146, 104, 14]); doc.text(`${money0(a.savings)} /mês`, M + 14, y + 35);
     font(10, 'normal', MUTED); doc.text(a.savings > 0 ? clean(`até ${money0(a.savings * 12)} por ano seguindo as sugestões`) : 'nenhuma economia óbvia no período', W - M - 14, y + 27, { align: 'right' });
     y += 62;
 
-    // ---------- Gráficos ----------
+    // Gráficos
     section('Visão geral');
     const ph = 190, gap = 12, lw = CW * 0.6, rw = CW - lw - gap;
     const panel = (x, w, title, canvasId) => {
@@ -104,7 +102,7 @@ const Report = (() => {
     }
     y += 168;
 
-    // ---------- Regra 50/30/20 ----------
+    // Regra 50/30/20
     if (a.rule) {
       section('Regra 50/30/20');
       [['Necessidades', a.rule.needs, 0.5, true], ['Desejos', a.rule.wants, 0.3, true], ['Poupança', a.rule.save, 0.2, false]].forEach(([label, v, ideal, isMax]) => {
@@ -122,7 +120,7 @@ const Report = (() => {
       y += 8;
     }
 
-    // ---------- Categorias ----------
+    // Categorias
     section('Para onde foi o dinheiro');
     doc.autoTable({
       startY: y, margin: { left: M, right: M },
@@ -143,7 +141,7 @@ const Report = (() => {
     });
     y = doc.lastAutoTable.finalY + 26;
 
-    // ---------- Insights ----------
+    // Insights
     section('Insights e sugestões');
     a.insights.forEach(ins => {
       const tw = CW - 30;
@@ -161,7 +159,7 @@ const Report = (() => {
       y += h + 8;
     });
 
-    // ---------- Transações ----------
+    // Transações
     doc.addPage(); y = M;
     section('Transações');
     const sorted = [...txs].sort((p, q) => p.date - q.date);
@@ -177,7 +175,7 @@ const Report = (() => {
       didParseCell: d => { if (d.section === 'body' && d.column.index === 3 && sorted[d.row.index].amount > 0) d.cell.styles.textColor = GREEN; },
     });
 
-    // ---------- Rodapé ----------
+    // Rodapé
     const pages = doc.getNumberOfPages();
     for (let i = 1; i <= pages; i++) {
       doc.setPage(i);

@@ -1,10 +1,8 @@
-/* ==========================================================================
-   Leitor de extratos em PDF (pdf.js)
+/* Leitor de extratos em PDF (pdf.js)
    - Extrai o texto de cada página e remonta as linhas pela posição
    - Reconhece datas (05/10/2026, 05/10, 05 OUT) e valores (1.234,56 / -R$ 12,00 / 45,90 D)
    - Linhas sem data herdam a data anterior (extratos agrupados por dia)
-   Obs.: PDFs escaneados (imagem) não têm texto — nesses casos use o CSV.
-   ========================================================================== */
+   Obs.: PDFs escaneados (imagem) não têm texto — nesses casos use o CSV. */
 const PdfReader = (() => {
   const WORKER = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
   const MONTHS = { jan: 1, fev: 2, feb: 2, mar: 3, abr: 4, apr: 4, mai: 5, may: 5, jun: 6, jul: 7, ago: 8, aug: 8, set: 9, sep: 9, out: 10, oct: 10, nov: 11, dez: 12, dec: 12 };

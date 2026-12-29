@@ -1,8 +1,6 @@
-/* ==========================================================================
-   Categorizador inteligente
+/* Categorizador inteligente
    - Regras por palavra-chave (comerciantes brasileiros comuns)
-   - Aprende com as correções do usuário (salvas no navegador)
-   ========================================================================== */
+   - Aprende com as correções do usuário (salvas no navegador) */
 const Categorizer = (() => {
   const CATEGORIES = {
     'Receitas':         { color: '#34d399', icon: 'wallet' },

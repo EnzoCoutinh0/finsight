@@ -1,10 +1,8 @@
-/* ==========================================================================
-   Parser de extratos CSV
+/* Parser de extratos CSV
    - Detecta delimitador (; , tab |) e codificação
    - Reconhece cabeçalhos dos principais bancos (Nubank, Inter, Itaú, BB…)
    - Entende valores no formato BR (1.234,56) e US (1,234.56)
-   - Suporta colunas separadas de débito/crédito e coluna "tipo" (D/C)
-   ========================================================================== */
+   - Suporta colunas separadas de débito/crédito e coluna "tipo" (D/C) */
 const Parser = (() => {
   const norm = s => (s ?? '').toString().normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 

@@ -1,6 +1,4 @@
-/* ==========================================================================
-   FinSight — tema escuro com verde-esmeralda (crescimento) e dourado (riqueza)
-   ========================================================================== */
+/* FinSight — tema escuro com verde-esmeralda (crescimento) e dourado (riqueza) */
 :root {
   --bg: #060b14;
   --surface: rgba(255, 255, 255, .035);
@@ -35,7 +33,7 @@ body {
 button, input, select { font-family: inherit; }
 svg { flex: none; }
 
-/* ---------- Fundo animado ---------- */
+/* Fundo animado */
 .bg-orbs span {
   position: fixed; border-radius: 50%; filter: blur(100px); opacity: .45; z-index: -2;
   animation: float 24s ease-in-out infinite; pointer-events: none;
@@ -55,7 +53,7 @@ svg { flex: none; }
   66% { transform: translate(-50px, 30px) scale(.94); }
 }
 
-/* ---------- Topbar ---------- */
+/* Topbar */
 .topbar {
   position: sticky; top: 0; z-index: 50;
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -76,7 +74,7 @@ svg { flex: none; }
 .topbar-actions { display: flex; gap: 10px; align-items: center; }
 .topbar-actions[hidden] { display: none; }
 
-/* ---------- Botões e campos ---------- */
+/* Botões e campos */
 .btn {
   position: relative; overflow: hidden;
   display: inline-flex; align-items: center; gap: 8px;
@@ -119,7 +117,7 @@ svg { flex: none; }
 .select:hover { border-color: var(--border-strong); background-color: var(--surface-2); }
 .select option { background: #0d1828; color: var(--text); }
 
-/* ---------- Views ---------- */
+/* Views */
 .view { display: none; }
 .view.active { display: block; animation: viewIn .7s var(--ease); }
 @keyframes viewIn { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
@@ -127,7 +125,7 @@ svg { flex: none; }
 .reveal { opacity: 0; animation: fadeUp .9s var(--ease) forwards; animation-delay: calc(var(--i, 0) * 75ms); }
 @keyframes fadeUp { from { opacity: 0; translate: 0 22px; filter: blur(4px); } to { opacity: 1; translate: 0 0; filter: blur(0); } }
 
-/* ---------- Upload ---------- */
+/* Upload */
 #uploadView { padding: clamp(40px, 8vh, 90px) 16px 70px; }
 .hero { text-align: center; max-width: 780px; margin: 0 auto; }
 .pill {
@@ -179,7 +177,7 @@ svg { flex: none; }
 .f-ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 15%, transparent); color: var(--c); }
 .f-ic svg { width: 20px; height: 20px; }
 
-/* ---------- Loading ---------- */
+/* Loading */
 #loadingView.active { display: grid; place-items: center; min-height: calc(100vh - 70px); }
 .loader { text-align: center; }
 .ring {
@@ -201,7 +199,7 @@ svg { flex: none; }
 .steps li.done::before { content: "✓"; background: var(--green); border-color: var(--green); color: #fff; animation: pop .45s var(--ease); }
 @keyframes pop { 0% { transform: scale(.4); } 70% { transform: scale(1.2); } 100% { transform: scale(1); } }
 
-/* ---------- Dashboard ---------- */
+/* Dashboard */
 .dash { max-width: 1320px; margin: 0 auto; padding: 28px clamp(16px, 3vw, 32px) 90px; display: grid; gap: 20px; }
 .dash-head h2 { font-size: clamp(24px, 3vw, 32px); letter-spacing: -.03em; }
 .dash-head p { color: var(--muted); margin-top: 4px; font-size: 14px; }
@@ -421,7 +419,7 @@ svg { flex: none; }
 .cat-list::-webkit-scrollbar, .insights::-webkit-scrollbar { width: 6px; }
 .cat-list::-webkit-scrollbar-thumb, .insights::-webkit-scrollbar-thumb { background: rgba(255,255,255,.1); border-radius: 99px; }
 
-/* ---------- Responsivo ---------- */
+/* Responsivo */
 @media (max-width: 1100px) {
   .kpis { grid-template-columns: repeat(2, 1fr); }
   .r-a, .r-b { grid-template-columns: 1fr; }

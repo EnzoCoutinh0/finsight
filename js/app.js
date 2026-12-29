@@ -1,6 +1,4 @@
-/* ==========================================================================
-   App — fluxo de importação, renderização do painel e interações
-   ========================================================================== */
+/* App — fluxo de importação, renderização do painel e interações */
 (() => {
   'use strict';
 
@@ -23,7 +21,7 @@
 
   const state = { all: [], period: 'all', search: '', cat: 'all', limit: 60 };
 
-  /* ---------------- Utilidades de UI ---------------- */
+  /* Utilidades de UI */
   function showView(id) {
     document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === id));
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -68,7 +66,7 @@
     setTimeout(() => URL.revokeObjectURL(url), 1500);
   }
 
-  /* ---------------- Importação ---------------- */
+  /* Importação */
   async function readFile(file) {
     const buf = await file.arrayBuffer();
     try { return new TextDecoder('utf-8', { fatal: true }).decode(buf); }
@@ -144,7 +142,7 @@
     if (!present.has(state.cat)) state.cat = 'all';
   }
 
-  /* ---------------- Renderização ---------------- */
+  /* Renderização */
   const periodTxs = () => (state.period === 'all' ? state.all : state.all.filter(t => monthKey(t.date) === state.period));
 
   function render() {
@@ -251,7 +249,7 @@
     icons();
   }
 
-  /* ---------------- Menu de categorias (aprendizado) ---------------- */
+  /* Menu de categorias (aprendizado) */
   const menu = $('#catMenu');
 
   function openMenu(tx, anchor) {
@@ -288,7 +286,7 @@
     toast(`Aprendi! "${tx.key}" agora é ${cat} (${n} ${n > 1 ? 'transações' : 'transação'}).`, 'success');
   }
 
-  /* ---------------- Exportação ---------------- */
+  /* Exportação */
   function exportCSV() {
     const safe = s => (/^[=+\-@]/.test(s) ? `'${s}` : s); // evita injeção de fórmulas no Excel
     const quote = s => (/[;"\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s);
@@ -317,7 +315,7 @@
     }
   }
 
-  /* ---------------- Eventos ---------------- */
+  /* Eventos */
   function bind() {
     const dz = $('#dropzone');
     ['dragenter', 'dragover'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add('drag'); }));

@@ -1,8 +1,6 @@
-/* ==========================================================================
-   Motor de insights
+/* Motor de insights
    Analisa as transações e gera métricas, um score de saúde financeira
-   e sugestões de economia com valor estimado por mês.
-   ========================================================================== */
+   e sugestões de economia com valor estimado por mês. */
 const Insights = (() => {
   const BRL = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
   const money = v => BRL.format(v);
@@ -62,7 +60,7 @@ const Insights = (() => {
     let acc = 0;
     const daily = [...dayMap].map(([k, v]) => ({ label: `${k.slice(8)}/${k.slice(5, 7)}`, value: (acc += v) }));
 
-    // ======================= INSIGHTS =======================
+    // INSIGHTS
     const ins = [];
     // opts.pin: aparece no topo · opts.umbrella: resume outras dicas, não entra na soma (evita contar em dobro)
     const add = (level, icon, titleTxt, text, saving = 0, opts = {}) => ins.push({ level, icon, title: titleTxt, text, saving: Math.max(0, saving || 0), ...opts });
@@ -216,7 +214,7 @@ const Insights = (() => {
     ins.sort((a, b) => (b.pin ? 1 : 0) - (a.pin ? 1 : 0) || ORDER[a.level] - ORDER[b.level] || b.saving - a.saving);
     const savings = ins.filter(i => !i.umbrella).reduce((s, i) => s + i.saving, 0);
 
-    // ======================= SCORE =======================
+    // SCORE
     let score = 55;
     if (savingsRate != null) score += clamp((savingsRate - 0.1) * 200, -45, 30);
     if (rule && rule.wants > 0.3) score -= Math.min(20, (rule.wants - 0.3) * 100);
